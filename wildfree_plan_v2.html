@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Free · 2026 推广规划</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #1c1a16;
+  --bark: #3d2e1e;
+  --soil: #5c4533;
+  --clay: #8a6a4a;
+  --sand: #c4a882;
+  --parchment: #f0e8d8;
+  --cream: #faf6ef;
+  --moss: #3a5a3a;
+  --fern: #5a8050;
+  --sage: #8aab7a;
+  --mist: #b8d4b0;
+  --sky: #3a6a8a;
+  --dusk: #5a4a7a;
+  --rust: #a04030;
+  --gold: #c49030;
+  --amber: #e0a830;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,246,239,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(60,46,30,0.12);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 56px;
+}
+.nav-brand { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 17px; letter-spacing: 2px; 
+  color: var(--bark); 
+  font-style: italic;
+}
+.nav-tabs { display: flex; gap: 0; }
+.nav-tab {
+  padding: 0 20px; height: 56px;
+  display: flex; align-items: center;
+  font-size: 12px; font-weight: 400;
+  color: var(--clay); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.5px;
+}
+.nav-tab:hover { color: var(--bark); }
+.nav-tab.active { color: var(--moss); border-bottom-color: var(--moss); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--bark);
+  padding: 64px 48px 48px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(90,128,80,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(196,144,48,0.15) 0%, transparent 50%);
+}
+.hero-inner { position: relative; max-width: 900px; }
+.hero-eyebrow { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 11px; color: var(--sand); 
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-title { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 52px; font-weight: 600; 
+  color: var(--parchment); 
+  line-height: 1.1; margin-bottom: 16px;
+}
+.hero-title em { font-style: italic; color: var(--amber); }
+.hero-sub { 
+  font-size: 15px; color: var(--sand); 
+  font-weight: 300; max-width: 580px;
+  line-height: 1.8;
+}
+.hero-meta { 
+  display: flex; gap: 10px; flex-wrap: wrap; 
+  margin-top: 28px; 
+}
+.chip {
+  padding: 5px 14px;
+  border-radius: 20px; font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  border: 1px solid;
+}
+.chip-bark { background: rgba(240,232,216,0.1); border-color: rgba(240,232,216,0.25); color: var(--parchment); }
+.chip-green { background: rgba(90,128,80,0.2); border-color: rgba(90,128,80,0.4); color: var(--mist); }
+.chip-gold { background: rgba(196,144,48,0.2); border-color: rgba(196,144,48,0.4); color: var(--amber); }
+
+/* ── PANELS ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── SECTION WRAPPER ── */
+.section { padding: 48px 48px 0; }
+.section:last-child { padding-bottom: 80px; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 16px;
+  border-bottom: 1px solid rgba(60,46,30,0.1);
+}
+.section-num { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 42px; color: rgba(60,46,30,0.12); 
+  line-height: 1; font-weight: 600;
+}
+.section-title { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 22px; color: var(--bark); 
+  font-weight: 600;
+}
+.section-desc { font-size: 13px; color: var(--clay); margin-top: 2px; }
+
+/* ── INSIGHT BOX ── */
+.insight {
+  background: var(--bark);
+  border-radius: 12px; padding: 28px 32px;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+}
+.insight::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 200px; height: 100%;
+  background: radial-gradient(ellipse at right, rgba(90,128,80,0.2) 0%, transparent 70%);
+}
+.insight-label { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 10px; color: var(--sand); 
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.insight-text { 
+  color: var(--parchment); font-size: 15px; 
+  line-height: 1.8; font-weight: 300; 
+  max-width: 700px; position: relative;
+}
+.insight-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── TIMELINE GRID ── */
+.phase-strip {
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr 1fr 1fr;
+  gap: 1px; background: rgba(60,46,30,0.08);
+  border-radius: 12px; overflow: hidden;
+  margin-bottom: 32px;
+}
+.phase-label {
+  background: var(--parchment);
+  padding: 14px 16px;
+  display: flex; align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; color: var(--clay);
+  letter-spacing: 1px;
+}
+.phase-cell {
+  background: var(--cream);
+  padding: 14px 16px;
+  font-size: 12px;
+}
+.phase-cell.header {
+  background: var(--bark); color: var(--parchment);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 600;
+}
+.phase-cell.header span { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 10px; display: block; 
+  color: var(--sand); margin-top: 2px;
+  font-weight: 400;
+}
+.phase-cell.m5 { background: rgba(58,90,58,0.06); }
+.phase-cell.m6 { background: rgba(58,90,58,0.1); }
+.phase-cell.m7 { background: rgba(160,64,48,0.07); }
+.phase-cell.m8 { background: rgba(90,74,122,0.06); }
+.phase-tag { 
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+  margin: 1px;
+}
+.t-cog { background: rgba(58,106,138,0.12); color: var(--sky); }
+.t-xhs { background: rgba(160,64,48,0.12); color: var(--rust); }
+.t-warm { background: rgba(196,144,48,0.12); color: var(--gold); }
+.t-hot { background: rgba(160,64,48,0.18); color: var(--rust); border: 1px solid rgba(160,64,48,0.3); }
+.t-node { background: rgba(196,168,48,0.15); color: #8a7020; }
+
+/* ── MONTH CARDS ── */
+.months-row { 
+  display: grid; grid-template-columns: repeat(4,1fr); 
+  gap: 16px; margin-bottom: 32px; 
+}
+.month-card {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(60,46,30,0.1);
+}
+.mc-head { 
+  padding: 20px 20px 16px; 
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.mc-month { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 24px; font-weight: 600; 
+}
+.mc-theme { font-size: 11px; margin-top: 2px; opacity: 0.7; font-weight: 300; }
+.mc-big { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 52px; font-weight: 600; 
+  line-height: 1; opacity: 0.1;
+}
+.mc-head.c5 { background: linear-gradient(135deg,#2a3d1a,#3a5a2a); color: var(--parchment); }
+.mc-head.c6 { background: linear-gradient(135deg,#1a3040,#2a5060); color: var(--parchment); }
+.mc-head.c7 { background: linear-gradient(135deg,#3d1a0a,#6a3020); color: var(--parchment); }
+.mc-head.c8 { background: linear-gradient(135deg,#2a1a3d,#4a3060); color: var(--parchment); }
+.mc-body { padding: 16px; }
+.week-row { 
+  padding: 10px 12px; margin-bottom: 6px;
+  border-radius: 8px; background: rgba(60,46,30,0.03);
+  border-left: 3px solid rgba(60,46,30,0.12);
+}
+.week-row.hot { border-left-color: var(--rust); background: rgba(160,64,48,0.04); }
+.week-row.warm { border-left-color: var(--gold); background: rgba(196,144,48,0.04); }
+.week-row.cool { border-left-color: var(--sky); }
+.wr-num { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 9px; color: var(--clay); 
+  margin-bottom: 4px; letter-spacing: 0.5px;
+}
+.wr-focus { font-size: 12px; color: var(--bark); font-weight: 400; margin-bottom: 4px; }
+.wr-task { font-size: 11px; color: var(--clay); line-height: 1.6; }
+.wr-tags { margin-top: 5px; }
+
+/* ── CONTENT FUNCTION TABLE ── */
+.function-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 14px; margin-bottom: 32px;
+}
+.fg-card {
+  border-radius: 10px; padding: 20px;
+  border: 1px solid rgba(60,46,30,0.1);
+  background: var(--parchment);
+}
+.fg-phase { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 10px; letter-spacing: 1.5px; 
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.fg-title { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 17px; font-weight: 600; 
+  color: var(--bark); margin-bottom: 8px;
+}
+.fg-goal { 
+  font-size: 12px; color: var(--soil); 
+  margin-bottom: 12px; font-style: italic;
+  line-height: 1.6;
+}
+.fg-items li { 
+  font-size: 12px; color: var(--clay); 
+  line-height: 1.7; margin-left: 14px;
+}
+
+/* ── CONTENT FORMS ── */
+.forms-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 16px; margin-bottom: 32px;
+}
+.form-card {
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(60,46,30,0.1);
+}
+.form-head {
+  padding: 16px 18px 14px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.form-name { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 16px; font-weight: 600;
+  color: var(--parchment);
+}
+.form-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; padding: 3px 8px;
+  border-radius: 10px; margin-top: 2px;
+}
+.fb-s { background: rgba(255,255,255,0.15); color: var(--parchment); }
+.fb-m { background: rgba(196,144,48,0.3); color: var(--amber); }
+.fb-h { background: rgba(160,64,48,0.3); color: #f0a080; }
+.fh-1 { background: linear-gradient(135deg, #2a3d1a, #3a5a2a); }
+.fh-2 { background: linear-gradient(135deg, #1a3040, #2a5060); }
+.fh-3 { background: linear-gradient(135deg, #3d2a10, #5a4020); }
+.fh-4 { background: linear-gradient(135deg, #2a1a3d, #4a3060); }
+.fh-5 { background: linear-gradient(135deg, #1a3d30, #2a5a48); }
+.fh-6 { background: linear-gradient(135deg, #3d1a1a, #5a3020); }
+.form-body { padding: 16px 18px; background: var(--cream); }
+.form-desc { font-size: 12px; color: var(--clay); line-height: 1.7; margin-bottom: 10px; }
+.form-fit { font-size: 11px; color: var(--soil); }
+.form-fit strong { color: var(--bark); }
+
+/* ── WEEKLY RHYTHM ── */
+.rhythm-box {
+  background: var(--parchment);
+  border-radius: 12px; padding: 28px 32px;
+  margin-bottom: 32px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+.rh-item { }
+.rh-type { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 10px; color: var(--clay); 
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.rh-title { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 16px; font-weight: 600; 
+  color: var(--bark); margin-bottom: 6px;
+}
+.rh-note { font-size: 12px; color: var(--clay); line-height: 1.6; }
+
+/* ── GUIDE CARDS ── */
+.guides-grid { 
+  display: grid; grid-template-columns: repeat(3,1fr); 
+  gap: 14px; margin-bottom: 32px;
+}
+.guide-card {
+  border-radius: 10px; padding: 20px;
+  border: 1px solid rgba(60,46,30,0.1);
+  background: var(--parchment);
+  transition: all 0.2s;
+}
+.guide-card:hover { 
+  background: var(--cream); 
+  border-color: rgba(60,46,30,0.2);
+  transform: translateY(-2px);
+}
+.gc-name { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 16px; font-weight: 600; 
+  color: var(--bark); 
+}
+.gc-ip { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 10px; color: var(--gold); 
+  margin: 4px 0 8px; letter-spacing: 0.5px;
+}
+.gc-tag { 
+  font-size: 12px; color: var(--soil); 
+  font-style: italic; margin-bottom: 12px; 
+  line-height: 1.6;
+}
+.gc-row { 
+  font-size: 11px; color: var(--clay); 
+  margin-top: 4px; display: flex; gap: 6px;
+}
+.gc-row span { color: var(--bark); font-weight: 600; }
+.gc-forms { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(60,46,30,0.08); }
+.gc-form-title { font-size: 10px; color: var(--clay); font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; margin-bottom: 4px; }
+.gc-form-items { font-size: 11px; color: var(--soil); line-height: 1.7; }
+.pri-dot { 
+  width: 7px; height: 7px; border-radius: 50%; 
+  display: inline-block; margin-right: 5px; vertical-align: middle;
+}
+.p1 { background: var(--rust); }
+.p2 { background: var(--gold); }
+.p3 { background: var(--sky); }
+
+/* ── WORKLOAD ── */
+.workload-table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+.workload-table th { 
+  text-align: left; padding: 10px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; color: var(--clay); letter-spacing: 1px;
+  border-bottom: 1px solid rgba(60,46,30,0.12);
+  font-weight: 400; text-transform: uppercase;
+}
+.workload-table td {
+  padding: 12px 16px; vertical-align: top;
+  border-bottom: 1px solid rgba(60,46,30,0.06);
+  font-size: 12px; color: var(--clay); line-height: 1.7;
+}
+.workload-table tr:hover td { background: rgba(60,46,30,0.02); }
+.td-task { color: var(--bark); font-weight: 600; font-size: 13px; }
+.td-sub { font-size: 11px; color: var(--clay); margin-top: 2px; }
+.td-out { font-size: 11px; color: var(--rust); margin-top: 3px; }
+
+.outsource-cards {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 14px; margin-top: 24px;
+}
+.oc-card {
+  border-radius: 10px; padding: 18px;
+  border: 1px solid;
+}
+.oc-1 { background: rgba(160,64,48,0.06); border-color: rgba(160,64,48,0.2); }
+.oc-2 { background: rgba(196,144,48,0.06); border-color: rgba(196,144,48,0.2); }
+.oc-3 { background: rgba(58,106,138,0.06); border-color: rgba(58,106,138,0.2); }
+.oc-label { 
+  font-family: 'IBM Plex Mono', monospace; 
+  font-size: 10px; letter-spacing: 1px; 
+  margin-bottom: 8px;
+}
+.oc-1 .oc-label { color: var(--rust); }
+.oc-2 .oc-label { color: var(--gold); }
+.oc-3 .oc-label { color: var(--sky); }
+.oc-title { 
+  font-family: 'Cormorant Garamond', serif; 
+  font-size: 15px; font-weight: 600; 
+  color: var(--bark); margin-bottom: 6px;
+}
+.oc-desc { font-size: 11px; color: var(--clay); line-height: 1.7; }
+
+/* ── DIVIDER ── */
+.divider { 
+  height: 1px; background: rgba(60,46,30,0.08); 
+  margin: 36px 0;
+}
+
+/* ── NOTICE ── */
+.notice {
+  background: rgba(196,144,48,0.08);
+  border: 1px solid rgba(196,144,48,0.25);
+  border-radius: 10px; padding: 16px 20px;
+  font-size: 12px; color: var(--soil);
+  line-height: 1.8; margin-top: 16px;
+}
+.notice strong { color: var(--bark); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .nav, .hero, .section { padding-left: 24px; padding-right: 24px; }
+  .months-row, .guides-grid { grid-template-columns: repeat(2,1fr); }
+  .forms-grid, .function-grid { grid-template-columns: repeat(2,1fr); }
+  .outsource-cards { grid-template-columns: 1fr; }
+  .phase-strip { display: none; }
+  .rhythm-box { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .months-row, .guides-grid, .forms-grid, .function-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Wild Free · 野趣旅行</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPanel('timing')">① 预热时机</div>
+    <div class="nav-tab" onclick="showPanel('forms')">② 内容形式</div>
+    <div class="nav-tab" onclick="showPanel('timeline')">③ 月周规划</div>
+    <div class="nav-tab" onclick="showPanel('guides')">④ 向导排期</div>
+    <div class="nav-tab" onclick="showPanel('workload')">⑤ 工时分配</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Wild Free · 2026 推广规划</div>
+    <div class="hero-title">五月至八月<br><em>落地工作手册</em></div>
+    <div class="hero-sub">向导IP包装上线 · 小红书内容运营 · 暑期研学推广<br>基于新西兰插班学期节奏 + 小红书种草转化规律制定</div>
+    <div class="hero-meta">
+      <span class="chip chip-bark">9位向导</span>
+      <span class="chip chip-bark">每周20小时</span>
+      <span class="chip chip-green">Term3插班窗口 7-8月</span>
+      <span class="chip chip-gold">预热须从5月起</span>
+      <span class="chip chip-bark">官网 + 小红书双线</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PANEL 1: 预热时机 ═══════════════ -->
+<div class="panel active" id="panel-timing">
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">为什么5月就必须开始预热</div>
+        <div class="section-desc">从插班学期节奏 + 小红书种草规律两个维度分析</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">核心结论</div>
+      <div class="insight-text">
+        7-8月出行的家庭，<strong>5月中旬就已进入决策期</strong>。小红书从"看到内容"到"产生咨询"有2-4周的种草延迟，从"咨询"到"成单"又需1-2周。因此，你6月底才开始发招募内容，大部分目标用户的行程已经确定。<strong>现在（5月初）开始是刚好的起点，绝不是太早。</strong>
+      </div>
+    </div>
+
+    <!-- Phase strip -->
+    <div class="phase-strip">
+      <div class="phase-label">维度</div>
+      <div class="phase-cell header">五月<span>认知建立期</span></div>
+      <div class="phase-cell header">六月<span>种草爆发期</span></div>
+      <div class="phase-cell header">七月<span>转化执行期</span></div>
+      <div class="phase-cell header">八月<span>口碑沉淀期</span></div>
+
+      <div class="phase-label">用户状态</div>
+      <div class="phase-cell m5">开始关注暑期安排，刷到内容会收藏但未决策</div>
+      <div class="phase-cell m6">主动搜索"新西兰研学""插班攻略"，进入比较阶段</div>
+      <div class="phase-cell m7">7月初出发家庭已成行；后半段用户开始看暑末机会</div>
+      <div class="phase-cell m8">实际在新西兰的家庭产出UGC；插班末期用户收尾</div>
+
+      <div class="phase-label">插班节奏</div>
+      <div class="phase-cell m5">申请期：学校名额有限，好学校需提前6-8周申请</div>
+      <div class="phase-cell m6">确认期：签证、机票、住宿同步推进，6月底前需定下</div>
+      <div class="phase-cell m7">执行期：Term3开学约7月中，中国暑假与之重合约5周</div>
+      <div class="phase-cell m8">收尾期：部分家庭仍在NZ，插班末期；下一季预研开始</div>
+
+      <div class="phase-label">内容功能</div>
+      <div class="phase-cell m5">
+        <span class="phase-tag t-cog">认知建立</span>
+        <span class="phase-tag t-cog">账号权重</span><br>
+        向导是谁 · 野趣是什么
+      </div>
+      <div class="phase-cell m6">
+        <span class="phase-tag t-warm">价值种草</span>
+        <span class="phase-tag t-hot">招募启动</span><br>
+        为什么跟向导走 · 明确产品
+      </div>
+      <div class="phase-cell m7">
+        <span class="phase-tag t-hot">转化冲刺</span>
+        <span class="phase-tag t-xhs">实录传播</span><br>
+        招募截止 · 活动进行中
+      </div>
+      <div class="phase-cell m8">
+        <span class="phase-tag t-cog">口碑沉淀</span>
+        <span class="phase-tag t-cog">秋季蓄力</span><br>
+        UGC收集 · 复盘优化
+      </div>
+
+      <div class="phase-label">竞争态势</div>
+      <div class="phase-cell m5">同类机构已在3-4月开始宣传；此时入场可借助其对用户的教育效果冷启动更快</div>
+      <div class="phase-cell m6">竞争最激烈；需要差异化内容（向导IP vs 普通机构）突围</div>
+      <div class="phase-cell m7">竞争趋缓；真实活动内容具有不可复制的优势</div>
+      <div class="phase-cell m8">竞争最低；适合沉淀内容资产、建立下季先发优势</div>
+    </div>
+
+    <div class="function-grid">
+      <div class="fg-card">
+        <div class="fg-phase" style="color:var(--moss)">五月 · 认知阶段</div>
+        <div class="fg-title">先让用户认识人</div>
+        <div class="fg-goal">目标：让目标受众知道野趣旅行存在，并对1-2位向导产生兴趣</div>
+        <ul class="fg-items">
+          <li>向导人物故事图文（3-5篇）</li>
+          <li>「在新西兰生活的他们」系列</li>
+          <li>账号基础内容铺垫（3-4篇干货攻略积累搜索权重）</li>
+          <li>不强调招募，不急于转化</li>
+        </ul>
+      </div>
+      <div class="fg-card">
+        <div class="fg-phase" style="color:var(--sky)">六月 · 种草+招募</div>
+        <div class="fg-title">让用户心动并行动</div>
+        <div class="fg-goal">目标：儿童节/父亲节节点爆发种草，6月中正式开启招募</div>
+        <ul class="fg-items">
+          <li>儿童节专题（6月1日前后集中发布）</li>
+          <li>父亲节亲子徒步内容</li>
+          <li>「7-8月暑期名额招募」正式上线</li>
+          <li>向导产品页官网同步完成</li>
+        </ul>
+      </div>
+      <div class="fg-card">
+        <div class="fg-phase" style="color:var(--rust)">七-八月 · 转化+口碑</div>
+        <div class="fg-title">真实素材是最强广告</div>
+        <div class="fg-goal">目标：活动实录内容产生二次传播，同时接待咨询转化</div>
+        <ul class="fg-items">
+          <li>活动花絮/vlog即时发布</li>
+          <li>客户UGC收集与转发</li>
+          <li>「最后名额」稀缺感内容</li>
+          <li>8月下旬开始秋季内容预研</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>关于"是否已经晚了"：</strong>现在是5月2日，还有充足时间——你5月起步、6月全力推暑期、7月接单+实录，这个节奏非常合理。真正晚的是：等到6月底才发第一篇笔记，那时用户决策期基本结束。<strong>当前最紧迫的动作是：本周开始发第一篇内容，同时启动吴雯姐/TK/April三人的官网页面。</strong>
+    </div>
+  </div>
+
+</div><!-- /panel-timing -->
+
+
+<!-- ═══════════════ PANEL 2: 内容形式 ═══════════════ -->
+<div class="panel" id="panel-forms">
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">小红书向导推广的内容形式</div>
+        <div class="section-desc">六种形式的特点、效果与适合向导分析</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">平台趋势背景</div>
+      <div class="insight-text">
+        小红书文旅内容已进入3.0阶段——从早期"美图种草"→"攻略指南"→<strong>现在的"人文故事与在地深度链接"</strong>。用户不再只想看漂亮照片，而是想认识"这个地方背后的人"。你的向导IP策略恰好踩中这一趋势：<strong>向导本人就是最好的内容。</strong>
+      </div>
+    </div>
+
+    <div class="forms-grid">
+
+      <div class="form-card">
+        <div class="form-head fh-1">
+          <div>
+            <div class="form-name">人物故事图文</div>
+            <div style="font-size:11px;color:rgba(240,232,216,0.7);margin-top:4px">3-9张图 · 图文并茂</div>
+          </div>
+          <div>
+            <div class="form-badge fb-h">起号首选</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-desc">用视觉讲一个人的故事。封面用人物照片+一句话标签（如"在奥克兰住了16年，比当地人更懂这座城市"）。正文结构：此人是谁→他做了什么→跟他出行是什么感受。不推销，只展示人。</div>
+          <div class="form-fit"><strong>效果：</strong>稳定涨粉，搜索留存极强，可被反复检索。新账号第1-2个月的主力形式。</div>
+          <div class="form-fit" style="margin-top:6px"><strong>适合：</strong>所有向导都需要，尤其April、任超、Xin Tian（背景复杂有深度）</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head fh-2">
+          <div>
+            <div class="form-name">路线/攻略干货</div>
+            <div style="font-size:11px;color:rgba(240,232,216,0.7);margin-top:4px">图文 · 可收藏 · SEO强</div>
+          </div>
+          <div>
+            <div class="form-badge fb-h">搜索流量王</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-desc">「奥克兰亲子徒步5条路线」「新西兰插班攻略：什么时候去最好」「带孩子去新西兰，家长要准备什么」。标题必须含关键词。本质是在做内容SEO——用户搜索时能找到你。</div>
+          <div class="form-fit"><strong>效果：</strong>收藏率高（高收藏=高决策意向），长期持续带流量。每篇攻略都是"永久资产"。</div>
+          <div class="form-fit" style="margin-top:6px"><strong>适合：</strong>TK（徒步路线）、刘炼（研学攻略）、Jingxuan（本地生活路线）</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head fh-3">
+          <div>
+            <div class="form-name">真实Vlog / 随行记录</div>
+            <div style="font-size:11px;color:rgba(240,232,216,0.7);margin-top:4px">15秒-3分钟视频</div>
+          </div>
+          <div>
+            <div class="form-badge fb-h">转化最强</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-desc">向导带人出行的真实视频，保留真实声音和不完美细节。不需要高级设备——手持感+自然光+真实孩子反应，反而比精修视频更有说服力。7-8月活动期间是天然素材来源。</div>
+          <div class="form-fit"><strong>效果：</strong>信任感建立最快。高客单价产品（研学/亲子游）用户看到真实场景才敢下单。</div>
+          <div class="form-fit" style="margin-top:6px"><strong>适合：</strong>TK（森林里天然好看）、吴雯一家（一一出镜效果极好）、Kiri（摄影型Vlog）</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head fh-4">
+          <div>
+            <div class="form-name">口播 / 知识分享</div>
+            <div style="font-size:11px;color:rgba(240,232,216,0.7);margin-top:4px">向导出镜 · 1-2分钟</div>
+          </div>
+          <div>
+            <div class="form-badge fb-m">专业权威感</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-desc">向导面对镜头讲某个知识点（如"毛利人为什么用鼻尖相碰打招呼""新西兰的卡乌里树能活几千年"）。开头5秒必须有钩子。适合已有一定粉丝基础后使用，冷启动期播放量偏低。</div>
+          <div class="form-fit"><strong>效果：</strong>建立专业IP感，粉丝黏性强。小红书上"疗愈/自然知识"口播赛道流量持续大热。</div>
+          <div class="form-fit" style="margin-top:6px"><strong>适合：</strong>April（博物馆讲解式）、史延岩（疗愈类口播）、任超（电影视角讲城市）</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head fh-5">
+          <div>
+            <div class="form-name">访谈 / 对话形式</div>
+            <div style="font-size:11px;color:rgba(240,232,216,0.7);margin-top:4px">视频或图文问答</div>
+          </div>
+          <div>
+            <div class="form-badge fb-m">人格化最强</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-desc">以采访者视角访问向导，或用"5个问题认识XX向导"的图文形式。制作成本比Vlog低，但人格化效果极好——让用户觉得"认识了这个人"。可作为人物故事图文的深化版。</div>
+          <div class="form-fit"><strong>效果：</strong>深度种草，适合"犹豫期"用户看完后下决心咨询。单篇触达率一般，适合配合其他形式使用。</div>
+          <div class="form-fit" style="margin-top:6px"><strong>适合：</strong>老朱哥（哲学记者背景）、刘炼（十年经验故事挖掘）、史延岩（疗愈理念对话）</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head fh-6">
+          <div>
+            <div class="form-name">节点情感共鸣内容</div>
+            <div style="font-size:11px;color:rgba(240,232,216,0.7);margin-top:4px">节假日爆款</div>
+          </div>
+          <div>
+            <div class="form-badge fb-h">爆款潜力最高</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-desc">结合儿童节（6/1）、父亲节（6/21）等节点，制作情感向内容，将向导/产品自然融入。如「儿童节快乐：一个在新西兰森林里玩耍的孩子」「带爸爸走一条他走不完的路」。</div>
+          <div class="form-fit"><strong>效果：</strong>"带爸妈旅游"类笔记在小红书超36万篇，情感向内容爆款率是普通内容3-5倍，但时效性强，需提前1-2周准备。</div>
+          <div class="form-fit" style="margin-top:6px"><strong>适合：</strong>儿童节→吴雯一家、TK；父亲节→TK、老朱哥；母亲节→史延岩、吴雯</div>
+        </div>
+      </div>
+
+    </div><!-- /forms-grid -->
+
+    <div class="divider"></div>
+
+    <div class="section-head" style="margin-top:0">
+      <div class="section-num" style="font-size:28px">→</div>
+      <div>
+        <div class="section-title">推荐的每周内容节奏</div>
+        <div class="section-desc">三种形式轮换，覆盖"流量-信任-转化"全链路</div>
+      </div>
+    </div>
+
+    <div class="rhythm-box">
+      <div class="rh-item">
+        <div class="rh-type" style="color:var(--sky)">每周 · 一篇</div>
+        <div class="rh-title">干货攻略</div>
+        <div class="rh-note">带关键词的路线/攻略/避坑内容。目的是积累搜索流量，持续引来主动搜索"新西兰研学/亲子徒步"的精准用户。这类内容是"永久资产"，发出后持续带流量。</div>
+      </div>
+      <div class="rh-item">
+        <div class="rh-type" style="color:var(--moss)">每周 · 一篇</div>
+        <div class="rh-title">人物故事</div>
+        <div class="rh-note">向导的人格化内容，图文为主。目的是建立账号的"人"的感觉，让用户觉得关注的不是机构而是一群有趣的人。9位向导轮流出现，保持内容多样性。</div>
+      </div>
+      <div class="rh-item">
+        <div class="rh-type" style="color:var(--rust)">每周 · 一条</div>
+        <div class="rh-title">视频/短clip</div>
+        <div class="rh-note">5-60秒的真实现场感视频。可以是徒步路上的风景cut、孩子在自然中的反应、向导讲解的片段。无需精剪，真实感 &gt; 精致感。7-8月活动期间素材自动产生。</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>内容比例建议：</strong>5-6月起号期 → 图文70% + 视频30%（图文制作成本低、搜索留存强，适合新账号积累权重）。7-8月推广期 → 图文50% + 视频50%（活动期间视频素材充足，且真实现场感是最强的转化工具）。
+    </div>
+  </div>
+
+</div><!-- /panel-forms -->
+
+
+<!-- ═══════════════ PANEL 3: 月周规划 ═══════════════ -->
+<div class="panel" id="panel-timeline">
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">5—8月月度周度规划</div>
+        <div class="section-desc">结合插班节奏 · 内容功能 · 节点营销的完整工作计划</div>
+      </div>
+    </div>
+
+    <div class="months-row">
+
+      <!-- MAY -->
+      <div class="month-card">
+        <div class="mc-head c5">
+          <div>
+            <div class="mc-month">五月</div>
+            <div class="mc-theme">认知建立 · 向导亮相</div>
+          </div>
+          <div class="mc-big">05</div>
+        </div>
+        <div class="mc-body">
+          <div class="week-row cool">
+            <div class="wr-num">W1 · 5/4–5/10</div>
+            <div class="wr-focus">官网框架搭建 + 首次访谈</div>
+            <div class="wr-task">确定向导专栏结构；对吴雯姐、TK、April进行访谈素材收集（问卷/视频）；发第1篇小红书（账号开篇，介绍野趣旅行是什么）</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">官网</span>
+              <span class="phase-tag t-cog">访谈</span>
+              <span class="phase-tag t-xhs">首发</span>
+            </div>
+          </div>
+          <div class="week-row cool">
+            <div class="wr-num">W2 · 5/11–5/17</div>
+            <div class="wr-focus">首批3位向导官网上线</div>
+            <div class="wr-task">完成吴雯姐、TK、April官网页面；小红书发布"人物故事"图文2篇（吴雯姐、TK）；发1篇干货攻略（"新西兰亲子徒步入门"）</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">官网上线</span>
+              <span class="phase-tag t-xhs">小红书×3</span>
+            </div>
+          </div>
+          <div class="week-row cool">
+            <div class="wr-num">W3 · 5/18–5/24</div>
+            <div class="wr-focus">第二批向导准备 + 儿童节素材</div>
+            <div class="wr-task">对刘炼、Xin Tian进行访谈；开始制作儿童节内容草稿；小红书发April人物故事图文 + 1篇攻略；拍摄第一条短视频素材</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">访谈</span>
+              <span class="phase-tag t-node">儿童节备料</span>
+              <span class="phase-tag t-xhs">小红书×2</span>
+            </div>
+          </div>
+          <div class="week-row cool">
+            <div class="wr-num">W4 · 5/25–5/31</div>
+            <div class="wr-focus">发布视频 + 暑期预告预热</div>
+            <div class="wr-task">发布第一条视频内容（TK或吴雯姐出镜）；小红书发布"7-8月暑期新西兰研学预告"软性内容；完成史延岩、任超访谈</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-xhs">首条视频</span>
+              <span class="phase-tag t-warm">暑期预热</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUNE -->
+      <div class="month-card">
+        <div class="mc-head c6">
+          <div>
+            <div class="mc-month">六月</div>
+            <div class="mc-theme">节点爆发 · 招募启动</div>
+          </div>
+          <div class="mc-big">06</div>
+        </div>
+        <div class="mc-body">
+          <div class="week-row hot">
+            <div class="wr-num">W1 · 6/1–6/7 🎈儿童节</div>
+            <div class="wr-focus">儿童节爆发 + 第二批向导上线</div>
+            <div class="wr-task">6月1日发儿童节主题笔记（3篇集中：情感向+产品向+向导人物）；上线刘炼、Xin Tian官网页；开始发暑期研学明确招募信息</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-node">儿童节爆发</span>
+              <span class="phase-tag t-hot">招募启动</span>
+              <span class="phase-tag t-cog">官网</span>
+            </div>
+          </div>
+          <div class="week-row warm">
+            <div class="wr-num">W2 · 6/8–6/14</div>
+            <div class="wr-focus">暑期产品正式上线 + 内容密集发</div>
+            <div class="wr-task">上线史延岩、任超、Jingxuan官网页；发布吴雯姐"北岛研学营"详细介绍笔记；制作暑期主视觉招募图；每周保持3篇小红书节奏</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">官网</span>
+              <span class="phase-tag t-hot">研学招募</span>
+              <span class="phase-tag t-xhs">小红书×3</span>
+            </div>
+          </div>
+          <div class="week-row hot">
+            <div class="wr-num">W3 · 6/15–6/21 👨父亲节</div>
+            <div class="wr-focus">父亲节节点内容</div>
+            <div class="wr-task">发布"带爸爸去新西兰徒步"TK+老朱哥内容；父亲节亲子路线推荐图文；视频：TK和孩子徒步片段；同步处理早鸟咨询和报名</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-node">父亲节</span>
+              <span class="phase-tag t-xhs">小红书×3</span>
+            </div>
+          </div>
+          <div class="week-row warm">
+            <div class="wr-num">W4 · 6/22–6/30</div>
+            <div class="wr-focus">9位向导全部上线 · 招募持续</div>
+            <div class="wr-task">完成Kiri官网页，9人全部上线；发Jingxuan、Kiri人物故事笔记；持续发暑期内容；汇总6月数据，调整7月策略</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">官网完成</span>
+              <span class="phase-tag t-warm">数据复盘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JULY -->
+      <div class="month-card">
+        <div class="mc-head c7">
+          <div>
+            <div class="mc-month">七月</div>
+            <div class="mc-theme">暑期核心 · 转化冲刺</div>
+          </div>
+          <div class="mc-big">07</div>
+        </div>
+        <div class="mc-body">
+          <div class="week-row hot">
+            <div class="wr-num">W1 · 7/1–7/7</div>
+            <div class="wr-focus">暑期内容密集 · 转化促成</div>
+            <div class="wr-task">每周3-4篇小红书（研学攻略/向导故事/产品推荐）；北半球暑假开始，大量家庭正在做决策；重点接待咨询，高效转化；发布"7月名额还剩XX个"稀缺感内容</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-hot">暑期高峰</span>
+              <span class="phase-tag t-hot">转化接单</span>
+              <span class="phase-tag t-xhs">密集发布</span>
+            </div>
+          </div>
+          <div class="week-row hot">
+            <div class="wr-num">W2 · 7/8–7/14</div>
+            <div class="wr-focus">Term3开学 · 活动实录启动</div>
+            <div class="wr-task">NZ Term3约7月中开学，如有家庭已到位则开始实录内容；深度人物故事笔记（每位向导1篇）；NZ本地华人社群同步推广</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-xhs">活动实录</span>
+              <span class="phase-tag t-hot">人物IP深化</span>
+            </div>
+          </div>
+          <div class="week-row hot">
+            <div class="wr-num">W3 · 7/15–7/21</div>
+            <div class="wr-focus">活动进行中 · 素材实时发布</div>
+            <div class="wr-task">真实活动花絮（最强转化素材）；鼓励参与家庭发小红书笔记（UGC启动）；视频短clip优先发布；插班申请后半段招募</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-hot">实录内容</span>
+              <span class="phase-tag t-warm">UGC引导</span>
+            </div>
+          </div>
+          <div class="week-row warm">
+            <div class="wr-num">W4 · 7/22–7/31</div>
+            <div class="wr-focus">口碑内容 + 阶段复盘</div>
+            <div class="wr-task">收集客户UGC和好评截图；发布用户故事笔记（征得同意）；总结7月数据（哪类内容转化最好）；调整8月策略</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-warm">口碑传播</span>
+              <span class="phase-tag t-cog">数据复盘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUGUST -->
+      <div class="month-card">
+        <div class="mc-head c8">
+          <div>
+            <div class="mc-month">八月</div>
+            <div class="mc-theme">暑期收尾 · 秋季蓄力</div>
+          </div>
+          <div class="mc-big">08</div>
+        </div>
+        <div class="mc-body">
+          <div class="week-row hot">
+            <div class="wr-num">W1 · 8/1–8/7</div>
+            <div class="wr-focus">最后冲刺 · 插班末期</div>
+            <div class="wr-task">「暑假还有3周，插班最后机会」紧迫感内容；史延岩自然疗愈暑期特别活动推广；接待最后一批暑期咨询转化</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-hot">插班末期</span>
+              <span class="phase-tag t-hot">紧迫感营销</span>
+            </div>
+          </div>
+          <div class="week-row warm">
+            <div class="wr-num">W2 · 8/8–8/14</div>
+            <div class="wr-focus">暑期总结内容 · 向导故事集</div>
+            <div class="wr-task">「这个夏天，在新西兰」合集笔记；Kiri摄影精选发布；每位向导的暑期活动精华图；口碑内容持续发布</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-warm">合集沉淀</span>
+              <span class="phase-tag t-xhs">口碑传播</span>
+            </div>
+          </div>
+          <div class="week-row cool">
+            <div class="wr-num">W3 · 8/15–8/21</div>
+            <div class="wr-focus">秋季产品预研 · 内容调整</div>
+            <div class="wr-task">调研秋冬受众需求（亲子/女性疗愈/文化游）；发布秋季预告内容；整理官网向导页面的更新内容（用暑期真实照片替换）</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">秋季预研</span>
+              <span class="phase-tag t-cog">官网更新</span>
+            </div>
+          </div>
+          <div class="week-row cool">
+            <div class="wr-num">W4 · 8/22–8/31</div>
+            <div class="wr-focus">四个月全面复盘</div>
+            <div class="wr-task">汇总5-8月数据（哪篇笔记转化最好/哪位向导最受欢迎/客户从哪里来）；优化IP定位；制定9-12月工作框架草案</div>
+            <div class="wr-tags">
+              <span class="phase-tag t-cog">季度复盘</span>
+              <span class="phase-tag t-cog">Q4规划</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /months-row -->
+
+  </div>
+</div><!-- /panel-timeline -->
+
+
+<!-- ═══════════════ PANEL 4: 向导排期 ═══════════════ -->
+<div class="panel" id="panel-guides">
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">九位向导 · IP定位与排期</div>
+        <div class="section-desc">因人制宜的内容策略 + 上线优先级安排</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">向导分层逻辑</div>
+      <div class="insight-text">
+        优先上线的三位（吴雯+TK+April）具备：<strong>①内容素材最充分 ②暑期亲子/研学契合度最高 ③风格互补可形成多元内容</strong>。这三人先跑，能快速建立账号内容基础。其余六人在5-6月陆续补全，确保6月底前全部上线，为暑期高峰做足准备。
+      </div>
+    </div>
+
+    <div class="guides-grid">
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p1"></span>吴雯姐 + 老朱哥</div>
+        <div class="gc-ip">「新西兰博物学家庭」</div>
+        <div class="gc-tag">真实移民家庭，植物学妈妈 × 哲学爸爸 × 自然娃一一。全平台稀缺的"在地真实家庭"向导</div>
+        <div class="gc-row">官网上线 <span>5月W2</span>｜小红书首发 <span>5月W2</span></div>
+        <div class="gc-row">核心产品 <span>北岛研学营 · 接机人文司导</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「一一的自然日记」系列（亲子向，高转化）<br>
+            ② 「妈妈带你认识新西兰的鸟」知识科普<br>
+            ③ 北岛研学营幕后探营vlog<br>
+            ④ 老朱哥单独：「被司机科普了一路奥克兰历史」轻量IP
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p1"></span>TK大哥</div>
+        <div class="gc-ip">「森林王」</div>
+        <div class="gc-tag">徒步野营达人，专发现隐藏路线，孩子眼中的森林王。内容画风偏野、偏真实，不精致</div>
+        <div class="gc-row">官网上线 <span>5月W2</span>｜小红书首发 <span>5月W2</span></div>
+        <div class="gc-row">核心产品 <span>亲子徒步 · 隐藏路线 · 露营体验</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「隐藏路线探秘」系列（探险感强，传播力高）<br>
+            ② 「带娃徒步5个避坑」干货攻略<br>
+            ③ 孩子在野外真实反应的短视频cut<br>
+            ④ 父亲节：「带爸爸走一条他走不完的路」
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p1"></span>April</div>
+        <div class="gc-ip">「博物馆里走出来的新西兰人」</div>
+        <div class="gc-tag">16年本地生活，博物馆美术馆讲解，组织读书会。内容偏人文深度，吸引高知父母</div>
+        <div class="gc-row">官网上线 <span>5月W2</span>｜小红书首发 <span>5月W3</span></div>
+        <div class="gc-row">核心产品 <span>人文历史 · 毛利文化导览 · 文化活动</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「毛利文化入门」系列（可做多集知识型内容）<br>
+            ② 博物馆/美术馆打卡+讲解图文<br>
+            ③ 口播：「你不知道的新西兰历史」<br>
+            ④ 长图文笔记（吸引深度阅读用户）
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p2"></span>刘炼老师</div>
+        <div class="gc-ip">「带娃出行的老司机」</div>
+        <div class="gc-tag">十年向导+教育交流经验，连接农场等教育资源，激发好奇心型引导教育</div>
+        <div class="gc-row">官网上线 <span>5月W3</span>｜小红书首发 <span>6月W2</span></div>
+        <div class="gc-row">核心产品 <span>研学带团 · 农场教育体验</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「来新西兰研学，家长最常问的X个问题」<br>
+            ② 农场体验课程幕后探访<br>
+            ③ 访谈：「十年带团，他见过最多中国孩子在NZ的变化」<br>
+            ④ 干货攻略（研学行程规划类）
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p2"></span>Xin Tian</div>
+        <div class="gc-ip">「文化遗产猎人」</div>
+        <div class="gc-tag">文化遗产研究生，三国向导经历，专挖建筑背后的故事。适合有文化追求的青少年家庭</div>
+        <div class="gc-row">官网上线 <span>5月W3</span>｜小红书首发 <span>6月W1</span></div>
+        <div class="gc-row">核心产品 <span>建筑文化导览 · 青少年研学</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「奥克兰这栋楼，藏着一段你不知道的历史」系列<br>
+            ② 英国/澳门/新西兰三地文化对比（打开视野）<br>
+            ③ 口播：建筑故事讲解（稀缺赛道）<br>
+            ④ 儿童节：「带孩子看懂一座城」研学逻辑分享
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p2"></span>史延岩</div>
+        <div class="gc-ip">「自然疗愈师」</div>
+        <div class="gc-tag">身心灵疗愈工作者，Kauri古树能量场、大地曼陀罗、森林颂钵。疗愈赛道在小红书持续大热</div>
+        <div class="gc-row">官网上线 <span>6月W2</span>｜小红书首发 <span>6月W3</span></div>
+        <div class="gc-row">核心产品 <span>自然疗愈体验日 · 女性/亲子团</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「Kauri古树能量场」打卡体验（神秘感强）<br>
+            ② 「大地曼陀罗」制作过程记录（极高视觉吸引力）<br>
+            ③ 森林颂钵冥想音频/视频（ASMR属性）<br>
+            ④ 口播：自然疗愈理念分享
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p2"></span>任超博士</div>
+        <div class="gc-ip">「用镜头讲故事的城市解码者」</div>
+        <div class="gc-tag">电影研究博士，北京电影学院经历，把旅行拍成纪录片。知识分子型，借影视切口让人文变有趣</div>
+        <div class="gc-row">官网上线 <span>6月W2</span>｜小红书首发 <span>7月W2</span></div>
+        <div class="gc-row">核心产品 <span>城市人文导览 · 旅行影像创作</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「奥克兰电影感取景地」图文系列（旅拍+故事）<br>
+            ② 「在新西兰拍一部属于自己的旅行短片」<br>
+            ③ 口播：城市故事讲解（学者气质）<br>
+            ④ 访谈：「电影博士为什么来新西兰做向导」
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p3"></span>Jingxuan Yu</div>
+        <div class="gc-ip">「你最想认识的本地朋友」</div>
+        <div class="gc-tag">奥大毕业，松弛感满分，开朗生活化。内容轻松不说教，适合"陪伴式"向导感，朋友感是稀缺资产</div>
+        <div class="gc-row">官网上线 <span>6月W2</span>｜小红书首发 <span>7月W1</span></div>
+        <div class="gc-row">核心产品 <span>生活化轻松路线 · 城市漫游</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「在奥克兰过一天本地人的日子」生活向<br>
+            ② 「周末去哪儿」轻松路线推荐<br>
+            ③ 好吃好玩真实测评（强种草属性）<br>
+            ④ 与TK联动内容（他偏野外·她偏生活，互补）
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-name"><span class="pri-dot p3"></span>Kiri</div>
+        <div class="gc-ip">「徒步摄影记录者」</div>
+        <div class="gc-tag">喜欢徒步和摄影，同时可承担野趣旅行活动官方随行摄影。视觉型，安静真诚，内容颜值高</div>
+        <div class="gc-row">官网上线 <span>6月W4</span>｜小红书首发 <span>7月W2</span></div>
+        <div class="gc-row">核心产品 <span>徒步摄影向导 · 活动随行记录</span></div>
+        <div class="gc-forms">
+          <div class="gc-form-title">推荐内容形式</div>
+          <div class="gc-form-items">
+            ① 「徒步中的光」摄影系列（高颜值高转发）<br>
+            ② 「你没注意到的路上」细节记录<br>
+            ③ 活动随拍精选（为野趣整体账号供图）<br>
+            ④ 摄影技巧分享（建立专业性）
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>🔴 优先级1（5月完成）：</strong>吴雯姐+老朱哥、TK、April — 内容最充分，暑期契合度最高，先行建立账号内容多样性与信任感。<br>
+      <strong>🟡 优先级2（6月中完成）：</strong>刘炼、Xin Tian、史延岩、任超 — 需更多素材收集，产品设计更复杂，但必须在6月招募启动时全部到位。<br>
+      <strong>🔵 优先级3（6月底完成）：</strong>Jingxuan、Kiri — 产品方向较轻，先沉淀再系统推广。<strong>9人全部上线deadline：6月30日。</strong>
+    </div>
+
+  </div>
+</div><!-- /panel-guides -->
+
+
+<!-- ═══════════════ PANEL 5: 工时分配 ═══════════════ -->
+<div class="panel" id="panel-workload">
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title">每周工时分配 · 外包策略</div>
+        <div class="section-desc">20小时/周 · 最大化高价值时间 · 低价值工序外包</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">工时管理原则</div>
+      <div class="insight-text">
+        20小时/周是有限资源，核心原则是：<strong>只有你能做的事，你来做；别人能做的事，外包出去。</strong> 你最不可替代的价值是：向导关系维护、内容策略判断、品牌调性把关。你最应该外包的是：视频剪辑（时间黑洞）、图片排版制作（重复劳动）、咨询初步接待（高峰期）。
+      </div>
+    </div>
+
+    <table class="workload-table">
+      <tr>
+        <th style="width:22%">任务类型</th>
+        <th style="width:20%">5-6月（建设期）</th>
+        <th style="width:20%">7-8月（推广期）</th>
+        <th style="width:38%">外包建议</th>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-task">官网向导页面制作</div>
+          <div class="td-sub">文案撰写 + 页面配置 + 图片处理</div>
+        </td>
+        <td>5-6小时/周</td>
+        <td>1-2小时/周（维护更新）</td>
+        <td><span style="color:var(--rust);font-weight:600">可外包</span><div class="td-out">图片处理/排版可找兼职设计师。提供向导信息+品牌规范，每页约1-2小时工作量，找人完成更高效</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-task">小红书图文笔记</div>
+          <div class="td-sub">选题 + 文案 + 配图制作 + 发布</div>
+        </td>
+        <td>4-5小时/周（1-2篇）</td>
+        <td>6-8小时/周（3-4篇）</td>
+        <td><span style="color:var(--rust);font-weight:600">部分外包</span><div class="td-out">文案策略和初稿自己把关；图片排版制作（Canva模板）可外包，可找掌握品牌风格的兼职执行</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-task">视频内容</div>
+          <div class="td-sub">拍摄协调 + 剪辑 + 发布</div>
+        </td>
+        <td>2-3小时/周</td>
+        <td>4-5小时/周</td>
+        <td><span style="color:var(--rust);font-weight:600">强烈建议外包剪辑</span><div class="td-out">提供素材+剪辑思路，外包出去。7-8月每周1-2条，剪辑本身耗时2-4小时/条，是最大工时黑洞。预算：每条100-300元</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-task">向导访谈/素材收集</div>
+          <div class="td-sub">沟通协调 + 拍摄 + 素材整理</div>
+        </td>
+        <td>3-4小时/周</td>
+        <td>1-2小时/周</td>
+        <td><span style="color:var(--sky);font-weight:600">不建议外包</span><div class="td-out">核心关系资产，需本人维护信任。Kiri可协助活动期间拍摄，减少你的拍摄工作量</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-task">数据分析 + 选题策划</div>
+          <div class="td-sub">每周复盘数据 + 制定下周计划</div>
+        </td>
+        <td>1-2小时/周</td>
+        <td>2-3小时/周</td>
+        <td><span style="color:var(--sky);font-weight:600">不建议外包</span><div class="td-out">策略决策必须本人主导。可用小红书后台数据+新红数据工具辅助，减少手动分析时间</div></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-task">客户咨询 + 预约处理</div>
+          <div class="td-sub">回复询问 + 对接向导 + 成单</div>
+        </td>
+        <td>1小时/周</td>
+        <td>3-4小时/周（高峰期）</td>
+        <td><span style="color:var(--rust);font-weight:600">高峰期可外包初筛</span><div class="td-out">7-8月高峰招募1名在NZ的中文兼职，处理私信初步咨询和FAQ回复。每天1-2小时即可，复杂咨询转给你处理</div></td>
+      </tr>
+    </table>
+
+    <div class="section-head" style="margin-top:36px">
+      <div class="section-num" style="font-size:28px">→</div>
+      <div>
+        <div class="section-title">外包优先级</div>
+        <div class="section-desc">三个最值得外包的工序</div>
+      </div>
+    </div>
+
+    <div class="outsource-cards">
+      <div class="oc-card oc-1">
+        <div class="oc-label">🔴 首要外包</div>
+        <div class="oc-title">短视频剪辑</div>
+        <div class="oc-desc">7-8月每周需1-2条视频，剪辑本身耗时2-4小时/条，是性价比最低的工序。找一名固定剪辑师，提供素材+简单脚本（说明重点片段、大致节奏），每条预算100-300元，可节省每周3-6小时。</div>
+      </div>
+      <div class="oc-card oc-2">
+        <div class="oc-label">🟡 建议外包</div>
+        <div class="oc-title">小红书图片排版</div>
+        <div class="oc-desc">每张配图制作0.5-1小时，对文案和策略没有贡献。制定一套Canva品牌模板（颜色/字体/风格），培训1-2名兼职按模板出图。你只需审核最终效果，节省每周2-3小时。</div>
+      </div>
+      <div class="oc-card oc-3">
+        <div class="oc-label">🔵 高峰期外包</div>
+        <div class="oc-title">咨询初筛助理</div>
+        <div class="oc-desc">7-8月小红书私信可能每天10-30条，大部分是重复问题。招募在NZ的中文兼职（可以是华人学生），提供FAQ文档，由其处理初步询问和信息收集，复杂需求转给你。每天1-2小时即可。</div>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:24px">
+      <strong>每周工时估算参考（推广期 7-8月）：</strong><br>
+      内容策划+文案（自己）3h ＋ 图文配图（外包后审核）1h ＋ 视频素材拍摄/沟通（自己）2h ＋ 视频剪辑（外包）0h ＋ 向导沟通维护（自己）2h ＋ 客户咨询处理（自己+助理）2h ＋ 数据分析选题（自己）2h ＋ 官网维护（自己）1h = <strong>约13小时/周</strong>，留7小时buffer应对突发内容机会和活动配合。
+    </div>
+
+  </div>
+</div><!-- /panel-workload -->
+
+
+<script>
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 56, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
